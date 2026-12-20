@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Star Fighter</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #dfe8ff; overflow: hidden;
+               font-family: "Yu Gothic UI", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  /* SDL3 がキャンバスの画素数を決める。表示は画面いっぱいに縦横比を保って拡げる */
+  #canvas { display: block; width: 100% !important; height: 100% !important; object-fit: contain;
+            outline: none; image-rendering: auto; }
+  #overlay { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 18px;
+             align-items: center; justify-content: center; background: #000; z-index: 2; }
+  #overlay h1 { margin: 0; font-size: 28px; font-weight: 600; letter-spacing: 0.04em; }
+  #status { min-height: 1.4em; font-size: 15px; color: #9fb2d8; }
+  #bar { width: min(420px, 80vw); height: 6px; background: #1c2540; border-radius: 3px; overflow: hidden; }
+  #bar > div { width: 0; height: 100%; background: #6fa8ff; transition: width 0.2s; }
+  #start { display: none; padding: 12px 36px; font-size: 18px; color: #fff; background: #2d5bd8;
+           border: 0; border-radius: 6px; cursor: pointer; }
+  #start:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  #help { font-size: 13px; color: #7f8fb0; text-align: center; line-height: 1.7; }
+  #fs { position: fixed; right: 10px; bottom: 10px; z-index: 1; display: none; padding: 6px 12px;
+        font-size: 13px; color: #cfd8f0; background: rgba(20, 28, 50, 0.7); border: 1px solid #3a4870;
+        border-radius: 4px; cursor: pointer; }
+  #error { display: none; max-width: 80vw; white-space: pre-wrap; font-size: 13px; color: #ff9a9a; }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="canvas" tabindex="-1" oncontextmenu="event.preventDefault()"></canvas></div>
+<div id="overlay">
+  <h1 id="title">Teacher Star Fighter</h1>
+  <div id="bar"><div></div></div>
+  <div id="status">読み込みの準備をしています…</div>
+  <button id="start" type="button">クリックして開始</button>
+  <div id="help">移動: 矢印キー / WASD　ショット・決定: Z / Space / Enter / 左クリック<br>
+    スピード切替・キャンセル: X / Shift / 右クリック　ポーズ: P　音量: - / =　ミュート: M　全画面: F11<br>
+    ゲームパッドにも対応しています</div>
+  <div id="error"></div>
+</div>
+<button id="fs" type="button">全画面</button>
+<script src="tsf_web.js"></script>
+</body>
+</html>

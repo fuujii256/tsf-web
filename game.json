@@ -1,0 +1,34 @@
+{
+  "title": "My Star Fighter",
+  "runtime_js": "gameteacherstarfighter.js",
+  "packages": [
+    "assets-0.js",
+    "assets-1.js",
+    "assets-2.js",
+    "assets-3.js",
+    "assets-4.js",
+    "assets-5.js",
+    "overrides-0.js"
+  ],
+  "total_bytes": 220088698,
+  "save_id": "tsf-867fb8f253",
+  "assets_dir": "/assets",
+  "override_dir": "/overrides",
+  "args": [
+    "--assets-dir",
+    "/assets",
+    "--scale",
+    "4",
+    "--start-scene",
+    "title",
+    "--difficulty",
+    "1",
+    "--title",
+    "My Star Fighter",
+    "--save-path",
+    "/save/tsf-867fb8f253/save_v2.json",
+    "--override-dir",
+    "/overrides"
+  ],
+  "env": {}
+}
